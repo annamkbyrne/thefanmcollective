@@ -7,6 +7,9 @@ South Florida funding and growth hub for Black women founders. Class demo Dec 14
 - `docs/design/landing-page-v3.html`: the original V3 landing page design export (a self-unpacking bundle; open it in a browser to view). `site/index.html` is the built version of it.
 - `docs/DEPLOY.md`: how this deploys to Netlify.
 
+## Git
+- **Always push every change to `main`** (owner's standing instruction). Working branches are fine, but finish by merging to `main` and pushing.
+
 ## Hosting and deploys
 - Hosted on **Netlify**. The owner deploys **manually** (Netlify CLI `netlify deploy --prod`, or a manually triggered deploy). Don't add CI auto-deploys.
 - Netlify Drop (drag and drop) can't deploy functions, so it breaks the chatbot.
