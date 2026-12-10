@@ -1,0 +1,26 @@
+# Netlify configuration for The Fanm Collective.
+# Static site lives in /site; the Claude chatbot runs as a Netlify Function in /netlify/functions.
+# The Claude API key is NOT stored here: add ANTHROPIC_API_KEY under
+# Site configuration → Environment variables in the Netlify dashboard (see docs/DEPLOY.md).
+
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+  # No build command: the site is plain HTML/CSS/JS. Netlify installs package.json
+  # dependencies (the Anthropic SDK) and bundles the function automatically.
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

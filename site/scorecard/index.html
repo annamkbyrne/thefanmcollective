@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funding-Ready Scorecard — The Fanm Collective</title>
+<meta name="description" content="Are you funding-ready? Eight questions, two minutes. Get your score, your stage on the Fanm Path, the three things to fix first and the plan that fits.">
+<meta name="theme-color" content="#B5552F">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,800;1,6..96,400&family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.sc{min-height:100vh;display:flex;flex-direction:column;font-family:Jost,sans-serif;font-size:17px;line-height:1.6;background:#F4EEE4;color:#161412}
+.sc main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:56px 20px 80px}
+.card{width:100%;max-width:720px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:19px;background:#FFFFFF;color:#161412;border:1px solid #161412;padding:16px 20px;min-height:56px;cursor:pointer;transition:background .2s,transform .2s}
+.opt:hover{background:#E8DFD0}.opt:active{transform:scale(.99)}
+.opt[aria-pressed=true]{background:#1E3A2B;color:#F4EEE4}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:28px;padding:0;list-style:none}
+.prog{height:6px;background:#E8DFD0;margin:18px 0 0}.prog>div{height:100%;background:#1E3A2B;transition:width .4s cubic-bezier(.22,1,.36,1)}
+.back{font:inherit;background:transparent;border:0;border-bottom:1px solid #161412;padding:4px 0;cursor:pointer;color:#161412}
+.screen{animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.fix{display:flex;gap:18px;border-bottom:1px solid #161412;padding:16px 0}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+</style>
+</head>
+<body class="sc">
+<a class="skip" href="#main">Skip to content</a>
+<header style="background: #F4EEE4; border-bottom: 1px solid #161412">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px">
+<a href="/" class="sf" style="font-size: 24px; text-decoration: none; font-weight: 600; letter-spacing: -.02em; color: #161412">FANM<em style="font-weight: 400"> Collective</em></a>
+<a href="/" class="kick" style="font-size: 11px; text-decoration: none; color: #161412">← Back to home</a>
+</div>
+</header>
+
+<main id="main">
+<div class="card" id="app" aria-live="polite">
+
+<!-- 1. Intro -->
+<section class="screen" data-screen="intro">
+<div class="kick" style="color: #7A2E2A">Funding-Ready Scorecard · Free</div>
+<h1 class="hd" style="margin: 14px 0 0; font-size: clamp(40px, 6vw, 72px); line-height: .95; letter-spacing: -.02em">Are you funding-ready? <em>Let's find out.</em></h1>
+<p style="margin: 20px 0 0; font-size: 19px; max-width: 560px">Eight quick questions about your business. You'll get your score, your stage on the Fanm Path, the three things to fix first and the plan that fits.</p>
+<div class="mono" style="margin-top: 16px; font-size: 12px; color: #5E574F">Free · 8 questions · 2 minutes</div>
+<button type="button" class="btn" id="start" style="margin-top: 32px; background: #B5552F; color: #FFFFFF">Start my scorecard <span aria-hidden="true">→</span></button>
+</section>
+
+<!-- 2. Questions (rendered by scorecard.js) -->
+<section class="screen" data-screen="quiz" hidden>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<button type="button" class="back" id="back">← Back</button>
+<span class="mono" style="font-size: 12px" id="qCount">Question 1 of 8</span>
+</div>
+<div class="prog" aria-hidden="true"><div id="bar" style="width: 0%"></div></div>
+<h2 class="hd" id="qText" tabindex="-1" style="margin: 36px 0 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; letter-spacing: -.01em"></h2>
+<ul class="opts" id="opts" role="list"></ul>
+</section>
+
+<!-- 3. Email step -->
+<section class="screen" data-screen="email" hidden>
+<button type="button" class="back" id="backEmail">← Back</button>
+<div class="prog" aria-hidden="true"><div style="width: 100%"></div></div>
+<h2 class="hd" tabindex="-1" id="emailTitle" style="margin: 36px 0 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1; letter-spacing: -.01em">Where should we send <em>your results?</em></h2>
+<form id="scForm" name="scorecard" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; flex-direction: column; gap: 18px; margin-top: 28px" novalidate>
+<input type="hidden" name="form-name" value="scorecard">
+<p hidden><label>Leave blank <input name="bot-field"></label></p>
+<input type="hidden" name="score"><input type="hidden" name="stage"><input type="hidden" name="recommended_plan"><input type="hidden" name="top_fixes"><input type="hidden" name="answers">
+<div class="field"><label class="kick" style="font-size: 11px" for="scName">First name</label><input id="scName" name="name" required autocomplete="given-name"></div>
+<div class="field"><label class="kick" style="font-size: 11px" for="scEmail">Email</label><input id="scEmail" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label class="kick" style="font-size: 11px" for="scCounty">County</label>
+<select id="scCounty" name="county"><option>Miami-Dade</option><option>Broward</option><option>Palm Beach</option><option>Somewhere else</option></select></div>
+<button type="submit" class="btn" id="seeResults" disabled style="align-self: flex-start; background: #B5552F; color: #FFFFFF">See my results <span aria-hidden="true">→</span></button>
+<p class="mono" style="margin: 0; font-size: 10px; color: #5E574F">We'll only use your email to send your results and Monday matches. Unsubscribe anytime.</p>
+</form>
+</section>
+
+<!-- 4. Results -->
+<section class="screen" data-screen="results" hidden>
+<div class="kick" style="color: #7A2E2A" id="rGreeting"></div>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 12px"><span class="num" id="rScore" style="font-size: clamp(80px, 12vw, 140px); line-height: .9; color: #1E3A2B">0</span><span class="mono" style="font-size: 14px">/ 100</span></div>
+<div class="prog" aria-hidden="true" style="height: 14px"><div id="rBar" style="width: 0%"></div></div>
+<div class="mono" style="margin-top: 28px; font-size: 12px; color: #7A2E2A" id="rStage"></div>
+<h2 class="hd" tabindex="-1" id="rHeadline" style="margin: 8px 0 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1; letter-spacing: -.01em"></h2>
+<div class="kick" style="margin-top: 40px; font-size: 11px">3 things to fix first</div>
+<ol id="rFixes" style="list-style: none; margin: 10px 0 0; padding: 0; border-top: 2px solid #161412"></ol>
+<div style="background: #1E3A2B; color: #F4EEE4; padding: 32px; margin-top: 40px; display: flex; flex-direction: column; gap: 14px">
+<div class="kick" style="color: #E9C6B1">The plan that fits you</div>
+<div class="hd" id="rPlan" style="font-size: 30px; line-height: 1.05"></div>
+<p id="rPlanWhy" style="margin: 0; font-weight: 300"></p>
+<a href="/#cover" class="btn" style="align-self: flex-start; background: #B5552F; color: #FFFFFF">Get my free matches <span aria-hidden="true">→</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px">
+<button type="button" class="back" id="retake">Retake the scorecard</button>
+<span class="mono" style="font-size: 10px; color: #5E574F">Demo: no email is actually sent</span>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer style="background: #161412; color: #F4EEE4; padding: 28px 0">
+<div class="wrap mono" style="font-size: 11px; color: #BDB2A4">© 2026 The Fanm Collective · Nobody handed you the map. We're handing it down.</div>
+</footer>
+
+<script src="/assets/js/scorecard.js" defer></script>
+</body>
+</html>

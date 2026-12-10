@@ -1,0 +1,84 @@
+/* The Fanm Collective — site styles
+   Base rules are carried over unchanged from the V3 design file (docs/design/landing-page-v3.html).
+   Tokens: docs/PRD.md Part VII §1. Square corners, 1px rules, no shadows. */
+:root{--paper:#F4EEE4;--ink:#161412;--terracotta:#B5552F;--forest:#1E3A2B;--bone:#E8DFD0;--blush:#E9C6B1;--oxblood:#7A2E2A;--cocoa:#4A2C22;--taupe:#5E574F;--ochre:#C8913A}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+.page{width:100%;background:#F4EEE4;color:#161412;font-family:Jost,sans-serif;font-size:17px;line-height:1.7;position:relative}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #B5552F;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#161412;color:#F4EEE4;padding:10px 16px}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body{margin:0;background:#F4EEE4}a{color:inherit}a:hover{opacity:.8}
+.sf{font-family:'Bodoni Moda',Georgia,serif;font-weight:400}.mono{font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.hd{font-family:Jost,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:-.015em}.hd em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;text-transform:lowercase;letter-spacing:-.01em;font-size:1.06em}.num{font-family:Jost,sans-serif;font-weight:500;letter-spacing:-.03em}.sf em{font-weight:500}.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400}.pf em{font-weight:500}
+.kick{font-family:Jost,sans-serif;font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.22em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;font-family:Jost,sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-sizing:border-box;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,80px);box-sizing:border-box}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.in1{animation:rise .9s cubic-bezier(.22,1,.36,1) both .1s}.in2{animation:rise .9s cubic-bezier(.22,1,.36,1) both .35s}.in3{animation:rise .9s cubic-bezier(.22,1,.36,1) both .6s}.in4{animation:rise .9s cubic-bezier(.22,1,.36,1) both .85s}
+.track{display:flex;width:max-content;animation:slide 38s linear infinite}.dot{animation:pulse 1.6s ease-in-out infinite}
+@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.snap{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px}.snap>*{scroll-snap-align:start;flex:0 0 clamp(280px,30vw,400px)}
+.dnav{display:flex}.mnav{display:none}.cover{min-height:760px}.mcta{display:none}input::placeholder{color:#BDB2A4}.coverimg{object-position:50% 42%}
+@media (max-width:760px){.dnav{display:none}.mnav{display:flex}.cover{min-height:640px}.mcta{display:flex}#glance .wrap>div{border-right:0!important;border-bottom:1px solid #161412;padding:28px 0!important}#glance .wrap>div:last-child{border-bottom:0}.coverimg{object-position:50% 62%}}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}details[open] .pm{transform:rotate(45deg)}.pm{transition:transform .3s}
+.logo{transition:color .3s}.logo:hover{color:#1E3A2B}input[type=range]{width:100%;accent-color:#B5552F;height:28px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Billing switch (was inline state styles in the design) */
+.bill{min-height:48px;padding:0 22px;border:0;cursor:pointer;font-size:12px;background:transparent;color:#161412}
+.bill.on{background:#161412;color:#F4EEE4}
+/* Path stage buttons */
+.stage{cursor:pointer;border:0;border-right:1px solid #161412;padding:22px 8px;text-align:center;color:#161412;background:transparent;transition:background .3s}
+.stage:last-child{border-right:0}
+.stage[aria-pressed=true]{color:#F4EEE4;background:#1E3A2B}
+@media (max-width:760px){.stage{padding:16px 2px}.stage .kick{letter-spacing:.08em;font-size:9px!important}}
+/* Story dots */
+.sdot{width:12px;height:12px;border:0;padding:0;cursor:pointer;background:#BDB2A4;transition:width .3s}
+.sdot[aria-pressed=true]{width:32px;background:#1E3A2B}
+/* Form feedback */
+.form-note{flex-basis:100%;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0}
+
+/* Reserve dialog: no payments, paid buttons open this form (PRD Part VII §5) */
+dialog.reserve{border:1px solid #161412;padding:0;max-width:520px;width:calc(100% - 32px);background:#F4EEE4;color:#161412;font-family:Jost,sans-serif;font-size:17px;line-height:1.6}
+dialog.reserve::backdrop{background:rgba(22,20,18,.6)}
+.reserve-in{padding:32px;display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field input,.field select,.field textarea{font:inherit;color:#161412;background:#FFFFFF;border:1px solid #161412;border-radius:0;min-height:48px;padding:8px 12px;box-sizing:border-box;width:100%}
+.field textarea{min-height:88px;resize:vertical}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:#161412}
+
+/* Funding assistant chat */
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border:1px solid #F4EEE4;background:#161412;color:#F4EEE4;font-family:Jost,sans-serif;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.chat-fab:hover{background:#1E3A2B}
+.chat-fab .dot{width:9px;height:9px;border-radius:50%;background:#C8913A;display:inline-block}
+.chat{position:fixed;right:20px;bottom:20px;z-index:70;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 40px));display:flex;flex-direction:column;background:#F4EEE4;color:#161412;border:1px solid #161412;font-family:Jost,sans-serif;font-size:16px;line-height:1.55}
+.chat[hidden]{display:none}
+.chat-head{background:#161412;color:#F4EEE4;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chat-head .x{position:static;color:#F4EEE4;width:40px;height:40px}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:#FFFFFF;border:1px solid #E8DFD0}
+.msg.me{align-self:flex-end;background:#1E3A2B;color:#F4EEE4}
+.msg.err{align-self:stretch;max-width:none;background:#E9C6B1;border:1px solid #7A2E2A;font-size:14px}
+.msg ul{margin:4px 0;padding-left:20px;white-space:normal}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;background:transparent;border:1px solid #161412;padding:6px 12px;cursor:pointer;color:#161412;text-align:left}
+.chip:hover{background:#E8DFD0}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #161412;background:#E8DFD0}
+.chat-form textarea{flex:1;font:inherit;resize:none;border:1px solid #161412;border-radius:0;padding:10px 12px;min-height:46px;max-height:120px;background:#FFFFFF;color:#161412}
+.chat-form button{min-height:46px;padding:0 16px}
+.chat-foot{font-family:'DM Mono',ui-monospace,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#5E574F;padding:0 12px 10px;background:#E8DFD0}
+.typing::after{content:'…';animation:pulse 1.2s ease-in-out infinite}
+@media (max-width:760px){
+  .chat-fab{bottom:80px;right:12px;min-height:46px;padding:0 14px}
+  .chat{right:0;bottom:0;width:100vw;height:100dvh;border:0}
+}
+/* Keep the header wordmark and button on one line on small phones */
+header .sf,header .btn{white-space:nowrap}
+@media (max-width:420px){header .sf{font-size:20px!important}header .btn{padding:0 14px!important}}

@@ -1,0 +1,17 @@
+{
+  "name": "thefanmcollective",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Fanm Collective landing page, Funding-Ready Scorecard and Claude funding assistant, deployed on Netlify.",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
