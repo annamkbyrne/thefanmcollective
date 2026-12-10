@@ -8,6 +8,8 @@ site/                      ← what visitors see (Netlify "publish directory")
   scorecard/index.html     ← Funding-Ready Scorecard at /scorecard
   assets/css, js, img
 netlify/functions/chat.mjs ← POST /api/chat, calls Claude with your API key
+netlify/functions/stt.mjs  ← POST /api/stt, voice to text (Deepgram)
+netlify/functions/tts.mjs  ← POST /api/tts, answers read aloud (Deepgram)
 netlify/lib/fanm-prompt.mjs← what the assistant knows and how it talks
 netlify.toml               ← tells Netlify all of the above
 package.json               ← the Anthropic SDK the function uses
@@ -75,10 +77,31 @@ netlify env:set ANTHROPIC_API_KEY "paste-your-key-here"
 
 Optional: set `CLAUDE_MODEL` to use a different model. The default is `claude-opus-5-5`.
 
+## Voice (Deepgram)
+
+The chat has a mic button (talk instead of typing) and a speaker button (hear answers out loud). Tapping the mic turns read-aloud on automatically. Both use Deepgram, through two more Netlify Functions:
+
+- `POST /api/stt` (`netlify/functions/stt.mjs`): speech to text with Deepgram `nova-3`.
+- `POST /api/tts` (`netlify/functions/tts.mjs`): text to speech with Deepgram Aura.
+
+Add the key the same way as the Claude key:
+
+- Key: `DEEPGRAM_API_KEY`
+- Value: your Deepgram API key
+- Scope: Functions (or all)
+
+```bash
+netlify env:set DEEPGRAM_API_KEY "paste-your-deepgram-key-here"
+```
+
+Optional: set `DEEPGRAM_VOICE` to change the voice. The default is `aura-2-thalia-en`.
+
+Cost limits: recordings stop after a 1.5-second pause or 30 seconds, uploads are capped at 3 MB, and each spoken answer is capped at 1,000 characters. Answers are kept to 1 to 3 sentences (under about 50 words) by the assistant's instructions, with a hard limit of 600 output tokens. If `DEEPGRAM_API_KEY` is missing, typing still works and the mic shows "Voice isn't set up yet."
+
 ### How the chatbot stays safe and affordable
 
 - The browser never sees the key; it talks to `/api/chat`, which runs on Netlify.
-- Each message is capped at 2,000 characters, each chat at 20 turns, and each answer at 1,500 tokens. Answers use low effort for fast, short replies.
+- Each message is capped at 2,000 characters, each chat at 20 turns, and each answer at 600 tokens. The assistant is told to answer in 1 to 3 sentences, and uses low effort for fast replies.
 - The system prompt (`netlify/lib/fanm-prompt.mjs`) keeps it on topic, makes it say it's not legal or financial advice, repeats "never pay to apply for a grant," and stops it from inventing grants or deadlines.
 - If the key is missing or wrong, the chat shows a friendly "not set up yet" message instead of breaking.
 

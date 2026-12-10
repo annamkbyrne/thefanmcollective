@@ -18,6 +18,8 @@ South Florida funding and growth hub for Black women founders. Class demo Dec 14
 - Browser widget `site/assets/js/chat.js` → `POST /api/chat` → `netlify/functions/chat.mjs` (Anthropic TypeScript/JS SDK, streaming).
 - The API key is the Netlify environment variable `ANTHROPIC_API_KEY`. Never commit a key or put it in front-end code.
 - Model: `claude-opus-5-5` by default (override with `CLAUDE_MODEL`), effort `low`, server-side refusal fallbacks on.
+- **Answers must stay short** (owner pays for tokens): 1 to 3 sentences, under ~50 words; `max_tokens` 600. Don't loosen this without asking.
+- Voice: mic → `POST /api/stt` (Deepgram nova-3); read-aloud → `POST /api/tts` (Deepgram Aura, default voice `aura-2-thalia-en`, override `DEEPGRAM_VOICE`). Key is the Netlify env var `DEEPGRAM_API_KEY`. Never commit it.
 - What the assistant knows lives in `netlify/lib/fanm-prompt.mjs`. Keep it in sync with the PRD (pricing, FAQ, Path stages).
 
 ## Design rules (PRD Part VII §1)

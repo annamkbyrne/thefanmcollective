@@ -19,7 +19,7 @@ const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-opus-5", "claude-fab
 const MAX_MESSAGES = 40; // 20 back-and-forth turns
 const MAX_CHARS_PER_MESSAGE = 2000;
 const MAX_BODY_BYTES = 100_000;
-const MAX_OUTPUT_TOKENS = 1500; // chat answers are short by design
+const MAX_OUTPUT_TOKENS = 600; // answers are meant to be 1–3 sentences; this is a hard cost ceiling
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

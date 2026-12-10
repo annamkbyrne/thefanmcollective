@@ -82,3 +82,17 @@ dialog.reserve::backdrop{background:rgba(22,20,18,.6)}
 /* Keep the header wordmark and button on one line on small phones */
 header .sf,header .btn{white-space:nowrap}
 @media (max-width:420px){header .sf{font-size:20px!important}header .btn{padding:0 14px!important}}
+
+/* Voice: mic + read-aloud toggle */
+.chat-ic{width:40px;height:40px;border:1px solid transparent;background:transparent;color:#BDB2A4;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.chat-ic[aria-pressed=true]{color:#F4EEE4;border-color:#5E574F}
+.chat-ic .wave{display:none}.chat-ic[aria-pressed=true] .wave{display:inline}.chat-ic[aria-pressed=true] .mute{display:none}
+.chat-ic.speaking .wave{animation:pulse 1s ease-in-out infinite}
+.chat-mic{width:46px;min-height:46px;border:1px solid #161412;background:#FFFFFF;color:#161412;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-mic:hover{background:#F4EEE4}
+.chat-mic[aria-pressed=true]{background:#B5552F;border-color:#B5552F;color:#FFFFFF;animation:pulse 1.4s ease-in-out infinite}
+.chat-mic[aria-busy=true]{opacity:.6;cursor:progress}
+.chat-mic[hidden]{display:none}
+#chatStatus:empty{display:none}
+#chatStatus{color:#7A2E2A;padding-top:8px}
+.chat-mic svg,.chat-ic svg{width:22px;height:22px;flex-shrink:0}
