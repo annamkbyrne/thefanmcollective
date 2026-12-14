@@ -1849,6 +1849,17 @@ Source: design export "V3 / PRD v2 update". Where any earlier part mentions the 
 - **Pillar VI** is now "Pods & Level Up": pods of 4–6 to start; Level Up adds a monthly intensive and a quarterly Giver-led Circle.
 - New FAQ: "What's in Level Up?"
 
+### 3b. Positioning update: funding AND growth hub (Dec 14, 2026; design export "V3 Web official")
+
+- **Hero:** "Become the business *they fight to fund.*" Sub: we find and verify the grants and loans that fit your business, then train you, with industry leaders and founders who've been funded, to run, market and grow a business lenders see as an asset, not a risk. Strip: "Free to start · Every listing verified · Trained by industry leaders".
+- **Nav:** What we do · Academy · Pricing · FAQ · Partners.
+- **New "What we do" section** (after the marquee): "Not a funding company. *A funding and growth hub.*" Three cards: 01 Funding (we find it, people verify it), 02 Growth (we train you to run it), 03 The result (you become the asset), linking to the seal.
+- **New Fanm Academy section** (after the Path): short video classes from industry experts and funded founders. Topics: Funding, Finance, Marketing, Sales, Operations, Pitching, Leadership. Six sample class cards with stock photos (fictional instructors, labeled SAMPLE). Classes are included with Member; live intensives come with Level Up. CTA "Start learning free".
+- **New Fanm Ready seal section:** "No longer a risk. *An asset.*" Earn it by: 01 scoring 75+ on the Scorecard, 02 finishing the core Academy classes, 03 keeping clean books for 6+ months, 04 passing a package review by a Giver and an advisor. Fanm Ready founders are introduced first to lending and sponsor partners. "A readiness credential, not a funding guarantee · partner programs in development".
+- **Copy changes:** How it works step 03 is "Train, grow and get Fanm Ready". What you get is "Funding and growth. *One membership.*" Partners is "Banks, lenders and leaders *who bet on her.*" The Member card now lists "The Fanm Academy: all classes" and "The Ask board". The Level Up card says "Ongoing, because your growth doesn't stop at funding."
+- **New FAQs:** "Is Fanm a funding company?" (No: Fanm doesn't lend or grant money) and "Who teaches the Fanm Academy?"
+- **Model line:** Free → Member at $29/mo (funding matches + Academy) → Level Up at $129/mo (live intensives + Circle), plus $59 drop-ins, flat-fee grant writing and sponsor-funded seats.
+
 ### 4. AI in the product (current framing)
 
 - **On the site:** one line in How it works, "The engine" in Partners & investors, and the FAQ "Is Fanm just AI?" Kept light on purpose: Nadi distrusts anything that sounds too easy.

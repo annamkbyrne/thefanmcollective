@@ -191,7 +191,7 @@
   const dlg = $('#reserve');
   const rForm = $('#reserveForm');
   const plans = [
-    [/^(join free|get my free matches|start free|join the collective|save my numbers)/i, 'free'],
+    [/^(join free|get my free matches|start free|start learning free|join the collective|save my numbers)/i, 'free'],
     [/^become a member/i, 'member'],
     [/^claim a founding spot/i, 'founding'],
     [/^apply for level up/i, 'levelup'],
