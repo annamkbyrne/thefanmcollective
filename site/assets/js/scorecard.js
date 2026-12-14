@@ -25,7 +25,7 @@
   // Ties broken easiest-fix-first: questions 2, 3, 1, 4, 6, 7, 8, 5.
   const TIE_ORDER = [2, 3, 1, 4, 6, 7, 8, 5];
   const BANDS = [
-    { min: 90, stage: 'V. Scale', headline: "You're ready for the room.", plan: 'circle', planName: 'Circle', why: 'A 6-month mastermind led by an established founder, priority package review and warm intros. And an invitation to become a Giver.' },
+    { min: 90, stage: 'V. Scale', headline: "You're ready for the room.", plan: 'levelup', planName: 'Level Up, and an invitation to become a Giver', why: 'A hands-on intensive every month, a Giver-led Circle every quarter, priority package review and warm intros. $129 a month; the first 25 lock in $99.' },
     { min: 75, stage: 'IV. Funded', headline: "You're ready to apply.", plan: 'member', planName: 'Member, plus grant writing', why: 'Your matches every Monday, a Giver review of your package and flat-fee grant writing at member rates ($750 standard).' },
     { min: 50, stage: 'III. Loan-ready', headline: "You're closer than you think.", plan: 'member', planName: 'Member, Founding rate: Funding-Ready in 90 Days', why: 'Full Member access for $149 a year (first 100), a 90-day plan, three live clinics and one Giver review of your package.' },
     { min: 25, stage: 'II. Launch', headline: "You're building the base.", plan: 'member', planName: 'Member, Founding rate', why: 'Monday matches, the monthly live clinic and an accountability pod to get your foundation in place. $149 a year for the first 100.' },

@@ -1832,6 +1832,23 @@ A separate, distraction-free page. Opened by the Scorecard band button and the a
 - Demo shows "Demo: no email is actually sent" under the results.
 - Results carry into onboarding so she never answers twice.
 
+### 3a. Pricing update: Circle replaced by Level Up (Dec 14, 2026; supersedes Circle pricing everywhere above)
+
+Source: design export "V3 / PRD v2 update". Where any earlier part mentions the Circle tier at $149 a month in 6-month cohorts, this section wins.
+
+- **Level Up** (third tier, replaces Circle): $129 a month or $1,290 a year (two months free). Ongoing, cancel anytime, by short application. Includes everything in Member.
+  - A live, hands-on intensive every month, about three hours, on Zoom or in person in South Florida. Each one ends with something finished. Topics rotate: Jan Funding (a finished grant or loan application), Feb Finance (clean books and a 12-month budget), Mar Marketing (a 90-day marketing plan), Apr Sales (a pricing sheet and a sales script), May Legal & ops (business documents in order), Jun Pitching (a 2-minute pitch, practiced live). July to December repeats the cycle at an advanced level.
+  - **The Circle, once a quarter:** a small in-person mastermind of 8–10 founders led by Givers. Set 90-day goals, take the hot seat, report back next quarter. Level Up members only.
+  - Priority package review; warm intros via the Giver network.
+  - **Founding rate:** the first 25 members pay $99 a month, locked while active. Sponsors can fund Level Up seats.
+- **Intensive drop-in:** Members can try any intensive for $59.
+- **Founding Member ($149/yr) is unchanged.** Level Up is separate: at day 90, Founding Members get first shot at the 25 founding Level Up spots ($99/mo).
+- **Calculator:** Fanm cost = Level Up $129 × coaching months + Member rate for the rest of the year (pro-rated $249), plus $750 per grant application. With 0 coaching months: Member $249/yr.
+- **Scorecard:** the 90–100 (V. Scale) band now recommends "Level Up, and an invitation to become a Giver".
+- **Model line (investors):** Free → Member at $29/mo → Level Up at $129/mo, plus $59 drop-in intensives, flat-fee grant writing and sponsor-funded programs.
+- **Pillar VI** is now "Pods & Level Up": pods of 4–6 to start; Level Up adds a monthly intensive and a quarterly Giver-led Circle.
+- New FAQ: "What's in Level Up?"
+
 ### 4. AI in the product (current framing)
 
 - **On the site:** one line in How it works, "The engine" in Partners & investors, and the FAQ "Is Fanm just AI?" Kept light on purpose: Nadi distrusts anything that sounds too easy.

@@ -112,7 +112,7 @@ Three forms are detected automatically on deploy. Turn on form detection once: *
 | Form | Where | Collects |
 |---|---|---|
 | `waitlist` | Hero and footer email fields | email, source |
-| `reserve` | Pop-up from Join / Member / Circle / Giver / Sponsor buttons (no payments yet) | name, email, interest, county, note |
+| `reserve` | Pop-up from Join / Member / Level Up / Giver / Sponsor buttons (no payments yet) | name, email, interest, county, note |
 | `scorecard` | Scorecard email step | name, email, county, score, stage, recommended plan, top fixes, answers |
 
 See submissions under **Forms** in the Netlify dashboard. The free plan includes 100 submissions a month. Spam is filtered with a honeypot field.

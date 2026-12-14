@@ -125,7 +125,8 @@
 
   // ---------- Cost calculator ----------
   // Assumptions (shown on the page): grant writer $3,000/proposal; mastermind $275/mo;
-  // Fanm Member $249/yr; Circle $149/mo in 6-month cohorts; grant writing $750 at member rates.
+  // Fanm Member $249/yr; Level Up $129/mo for the coaching months (includes Member), Member rate
+  // for the rest of the year; grant writing $750 at member rates.
   const calc = $('#calc');
   if (calc) {
     const update = () => {
@@ -135,14 +136,13 @@
       const aloneWriter = writer ? apps * 3000 : 0;
       const aloneMM = months * 275;
       const alone = aloneWriter + aloneMM;
-      const circleMonths = months > 0 ? Math.max(6, months) : 0;
       const fanmWriter = writer ? apps * 750 : 0;
-      const fanm = (circleMonths > 0 ? circleMonths * 149 : 249) + fanmWriter;
+      const fanm = (months > 0 ? months * 129 + Math.round((12 - months) / 12 * 249) : 249) + fanmWriter;
       const max = Math.max(alone, fanm, 1);
       const vals = {
         aloneTotal: money(alone), aloneWriter: money(aloneWriter), aloneMM: money(aloneMM),
         fanmTotal: money(fanm), fanmWriter: money(fanmWriter),
-        fanmPlan: circleMonths > 0 ? 'Circle ' + circleMonths + ' mo × $149' : 'Member $249/yr',
+        fanmPlan: months > 0 ? 'Level Up ' + months + ' mo × $129' + (months < 12 ? ' + Member' : '') : 'Member $249/yr',
         hoursValue: money(hours * 52 * rate)
       };
       Object.keys(vals).forEach((k) => { const el = $('[data-calc="' + k + '"]'); if (el) el.textContent = vals[k]; });
@@ -194,7 +194,8 @@
     [/^(join free|get my free matches|start free|join the collective|save my numbers)/i, 'free'],
     [/^become a member/i, 'member'],
     [/^claim a founding spot/i, 'founding'],
-    [/^apply for a circle/i, 'circle'],
+    [/^apply for level up/i, 'levelup'],
+    [/^drop in for \$59/i, 'intensive'],
     [/^save my seat/i, 'clinic'],
     [/^gift a seat/i, 'gift-seat'],
     [/^become a founding giver/i, 'giver'],
@@ -207,6 +208,8 @@
     giver: ['Founding Givers', 'Pass it down. <em>Become a Giver.</em>', "Office hours, a package review or one good introduction. We'll reach out to talk."],
     sponsor: ['Partners', 'Sponsor a cohort. <em>Let\'s talk.</em>', "Tell us a little about your organization and we'll send the partner packages."],
     investor: ['Investors', 'Request the deck. <em>We\'ll send it.</em>', "Leave your details and we'll email the investor deck."],
+    levelup: ['Level Up', 'Apply for Level Up. <em>By application.</em>', "$129 a month or $1,290 a year. The first 25 lock in $99 a month. No payment today: we'll send the short application."],
+    intensive: ['Level Up intensives', 'Drop in for $59. <em>Members only.</em>', "No payment today. We'll email you the next intensive's date and topic."],
     'gift-seat': ['The Fanm Fund', 'Gift a seat. <em>$249 covers her year.</em>', "No payment today. We'll follow up to set up your gift."]
   };
   const openReserve = (plan) => {

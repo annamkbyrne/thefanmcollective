@@ -22,7 +22,7 @@
     'Am I eligible for grants as a for-profit business?',
     "What's a CDFI loan?",
     'What do I need for a loan package?',
-    "What's the difference between Member and Circle?"
+    "What's the difference between Member and Level Up?"
   ];
 
   function escapeHtml(s) {
